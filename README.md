@@ -1,19 +1,46 @@
-# Vigenere Cipher with Multi-Round Permutations
+# Vigenère Cipher with Row & Column Permutations
 
-For this assignment, I built a C++ program that encrypts and decrypts messages using the classic Vigenere cipher along with extra row and column permutation rounds for added security.
+A C++ console program that encrypts and decrypts text using the classic Vigenère cipher, with optional column and row permutation rounds layered on top for extra diffusion.
 
-# How to Run
-1. first i open my `vigenere_cipher.cpp` file in visual studio.
-2. i then built and ran the program
-3. i added and then used the interactive console menu to choose between encryption or decryption or exiting the program and i made the user choose from the numbers 1, 2 and 3, based on if they want to encrypt, decrypt, or exit the program respectively.
+Built for a cryptography assignment at Notre Dame University – Louaize (NDU), Lebanon.
 
-When i choose the number 1 to encrypt, the program that i designed asks me for the plain text first, which i will use my real name "joseph" as an example, then the program asks for the key that i want to use which i choose the word "orange" as an example key. I get the word " xfsrvl ". I then coded the program to ask if i want to applly a column permutation first, by choosing y or n as yes or no, in this example i say yes, then i insert the column permutation key "george" (my brothers name as an example). I then get the word "flxvsr_" after the column permutation.
+## Features
+- **Vigenère substitution:** shifts each letter using a keyword, and leaves spaces and punctuation unchanged
+- **Column permutation:** writes the text into a grid and reads the columns in an order set by a keyword
+- **Row permutation:** reorders the rows of the grid using a second keyword
+- **Full decryption:** reverses every round in the opposite order to recover the original text
+- Interactive menu to encrypt, decrypt, or exit
 
-The same process applies to the row permutation, i type y as in yes to row permutate it, i choose the key "elie" (my dads name as an example) until i get the final cipher textwhich is "fl__srxv", and after that, the option to encrypt again, decrypt, or exit the program.
+## How to run
+You need a C++17 compiler (g++, clang, or Visual Studio).
 
-im going to decrypt it again while working my way backwards:
+```bash
+g++ -std=c++17 vigenere_cipher.cpp -o vigenere
+./vigenere
+```
 
-# How My Logic Works
-* **Vigenere Substitution:** The program shifts letters based on the secret keyword while leaving spaces and punctuation untouched.
-* **Row & Column Transpositions:** After substitution, the text gets mapped onto a grid. I wrote a helper function (`getKeyOrder`) that sorts the permutation keyword alphabetically to figure out the exact read and write order for the rows and columns.
-* **Reversibility:** When decrypting, the program runs the transposition and substitution steps in reverse order so the final text matches the original plaintext.
+On Windows with Visual Studio, open `vigenere_cipher.cpp`, then build and run.
+
+## Example
+| Step | Key | Result |
+|---|---|---|
+| Plaintext | | `joseph` |
+| Vigenère | `orange` | `xfsrvl` |
+| Column permutation | `george` | `flxvsr` |
+| Row permutation | `elie` | `fl__srxv` |
+
+Decrypting `fl__srxv` with the same keys in reverse order gives back `joseph`.
+
+![Program output](assets/output.png)
+
+## How it works
+1. **Substitution:** each letter is shifted forward by the matching letter of the key (`a` = 0, `b` = 1, …), and the key repeats as needed.
+2. **Key ordering:** `getKeyOrder()` sorts the letters of a permutation keyword alphabetically to decide the order in which columns or rows are read.
+3. **Padding:** empty grid cells are filled with `_` so the grid stays rectangular. The padding is removed after decryption.
+4. **Reversibility:** decryption undoes the row permutation, then the column permutation, then the Vigenère shift.
+
+## Limitations
+This is an educational project. The Vigenère cipher is broken by frequency analysis and the Kasiski examination, and the permutation rounds add complexity but not modern-level security. Real systems should use standard algorithms like AES.
+
+## Author
+Joseph Yammine – Computer Science student, Notre Dame University – Louaize (NDU), Lebanon
